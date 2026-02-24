@@ -39,3 +39,80 @@ body {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
+
+/* Tailwind preflight이 리셋한 마크다운 기본 스타일 복원 */
+.wmde-markdown ul {
+  list-style-type: disc;
+  padding-left: 1.5em;
+  margin: 0.5em 0;
+}
+
+.wmde-markdown ol {
+  list-style-type: decimal;
+  padding-left: 1.5em;
+  margin: 0.5em 0;
+}
+
+.wmde-markdown ul ul {
+  list-style-type: circle;
+}
+
+.wmde-markdown ul ul ul {
+  list-style-type: square;
+}
+
+.wmde-markdown li {
+  margin: 0.25em 0;
+}
+
+.wmde-markdown h1,
+.wmde-markdown h2,
+.wmde-markdown h3,
+.wmde-markdown h4,
+.wmde-markdown h5,
+.wmde-markdown h6 {
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+  font-weight: 600;
+}
+
+.wmde-markdown blockquote {
+  border-left: 4px solid #d1d5db;
+  padding-left: 1em;
+  margin: 0.5em 0;
+  color: #6b7280;
+}
+
+.wmde-markdown pre {
+  margin: 0.5em 0;
+  border-radius: 0.375rem;
+}
+
+.wmde-markdown code:not(pre code) {
+  background-color: #f3f4f6;
+  padding: 0.125em 0.375em;
+  border-radius: 0.25rem;
+  font-size: 0.875em;
+}
+
+.wmde-markdown p {
+  margin: 0.5em 0;
+}
+
+.wmde-markdown a {
+  color: #2563eb;
+  text-decoration: underline;
+}
+
+/* 마크다운 프리뷰가 카드 내 line-clamp 컨테이너에서 올바르게 잘리도록 */
+.line-clamp-3 .wmde-markdown {
+  overflow: hidden;
+}
+
+.line-clamp-3 .wmde-markdown > *:first-child {
+  margin-top: 0;
+}
+
+.line-clamp-3 .wmde-markdown > *:last-child {
+  margin-bottom: 0;
+}

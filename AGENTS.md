@@ -2,7 +2,7 @@
 
 ## 프로젝트 개요
 
-메모 CRUD 기능을 제공하는 Next.js 웹 애플리케이션. 브라우저 LocalStorage를 사용하여 데이터를 영속화하며, 카테고리 분류 및 검색 기능을 지원한다.
+메모 CRUD 기능을 제공하는 Next.js 웹 애플리케이션. Supabase(PostgreSQL)를 사용하여 데이터를 영속화하며, 카테고리 분류 및 검색 기능을 지원한다.
 
 ## Tech Stack
 
@@ -10,7 +10,8 @@
 - **Language:** TypeScript 5.x (strict mode)
 - **UI:** React 19.1.0 + Tailwind CSS 4.x
 - **State:** Client-side state (useState, useCallback, useMemo)
-- **Persistence:** Browser LocalStorage
+- **Persistence:** Supabase (PostgreSQL) + Server Actions
+- **DB Client:** @supabase/supabase-js
 - **Testing:** Playwright (E2E)
 - **Linting:** ESLint + Prettier
 
@@ -44,8 +45,8 @@ npm run test:ui
 ### Immutable (절대 위반 금지)
 
 1. `'use client'` 지시문이 필요한 컴포넌트에서 반드시 명시할 것
-2. LocalStorage 접근 시 SSR 환경 체크 (`typeof window === 'undefined'`) 필수
-3. 메모 ID 생성은 uuid v4만 사용
+2. DB 접근은 서버 액션(`src/app/actions/`)을 통해서만 수행
+3. 메모 ID 생성은 Supabase DB의 `gen_random_uuid()` 사용
 4. TypeScript strict mode 위반 금지
 
 ### Do's (권장 사항)
@@ -69,11 +70,16 @@ npm run test:ui
 
 ```
 src/
-├── app/           # Next.js App Router 페이지
+├── app/
+│   ├── actions/   # Server Actions (Supabase CRUD)
+│   └── api/       # API Routes (AI 요약, 태그 추천)
 ├── components/    # React 컴포넌트
 ├── hooks/         # 커스텀 훅
+├── lib/           # Supabase 클라이언트 등 라이브러리 설정
 ├── types/         # TypeScript 타입 정의
 └── utils/         # 유틸리티 함수
+supabase/
+└── migrations/    # SQL 마이그레이션 파일
 ```
 
 ## Standards & References
@@ -99,4 +105,6 @@ src/
 - **[UI 컴포넌트 (Components)](./src/components/AGENTS.md)** — 재사용 가능한 UI 컴포넌트 작성/수정 시
 - **[상태 관리 (Hooks)](./src/hooks/AGENTS.md)** — 커스텀 훅 및 상태 로직 작업 시
 - **[타입 정의 (Types)](./src/types/AGENTS.md)** — 인터페이스 및 타입 정의 시
-- **[유틸리티 (Utils)](./src/utils/AGENTS.md)** — 헬퍼 함수 및 LocalStorage 로직 작업 시
+- **[유틸리티 (Utils)](./src/utils/AGENTS.md)** — 헬퍼 함수 작업 시
+- **[서버 액션 (Actions)](./src/app/actions/)** — Supabase DB CRUD 작업 시
+- **[DB 마이그레이션 (Supabase)](./supabase/migrations/)** — 테이블 스키마 변경 시

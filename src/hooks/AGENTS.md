@@ -7,9 +7,7 @@
 ## 의존성 관계
 
 - `@/types/memo` — Memo, MemoFormData 타입
-- `@/utils/localStorage` — LocalStorage 유틸리티
-- `@/utils/seedData` — 초기 샘플 데이터
-- `uuid` — ID 생성
+- `@/app/actions/memos` — Supabase 기반 서버 액션 (CRUD)
 
 ## 훅 목록
 
@@ -29,18 +27,19 @@ const {
   selectedCategory,   // 선택된 카테고리
   stats,              // 통계 (total, byCategory, filtered)
 
-  // CRUD
-  createMemo,         // (formData) => Memo
-  updateMemo,         // (id, formData) => void
-  deleteMemo,         // (id) => void
+  // CRUD (비동기 - Supabase 서버 액션)
+  createMemo,         // (formData) => Promise<Memo>
+  updateMemo,         // (id, formData) => Promise<void>
+  deleteMemo,         // (id) => Promise<void>
   getMemoById,        // (id) => Memo | undefined
+  saveMemoSummary,    // (id, summary) => Promise<void>
 
   // 필터링
   searchMemos,        // (query) => void
   filterByCategory,   // (category) => void
 
   // 유틸리티
-  clearAllMemos,      // () => void
+  clearAllMemos,      // () => Promise<void>
 } = useMemos()
 ```
 
@@ -95,7 +94,7 @@ export const useCustomHook = (initialValue?: SomeType) => {
 ### Do's
 
 - 훅 이름은 `use` 접두사 필수
-- LocalStorage 접근은 `localStorageUtils` 통해서만
+- DB 접근은 서버 액션(`@/app/actions/memos`) 통해서만
 - 에러 처리: try-catch로 감싸고 console.error 로깅
 - 로딩 상태 항상 제공
 

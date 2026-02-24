@@ -4,6 +4,7 @@ export interface Memo {
   content: string
   category: string
   tags: string[]
+  summary?: string
   createdAt: string
   updatedAt: string
 }

@@ -16,6 +16,7 @@
 | `MemoForm.tsx` | 메모 생성/편집 모달 폼 |
 | `MemoItem.tsx` | 개별 메모 카드 렌더링 |
 | `MemoList.tsx` | 메모 목록 및 필터/검색 UI |
+| `MemoDetailModal.tsx` | 메모 상세 보기 모달 |
 
 ## Implementation Patterns
 

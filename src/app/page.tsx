@@ -5,6 +5,7 @@ import { useMemos } from '@/hooks/useMemos'
 import { Memo, MemoFormData } from '@/types/memo'
 import MemoList from '@/components/MemoList'
 import MemoForm from '@/components/MemoForm'
+import MemoDetailModal from '@/components/MemoDetailModal'
 
 export default function Home() {
   const {
@@ -18,19 +19,21 @@ export default function Home() {
     deleteMemo,
     searchMemos,
     filterByCategory,
+    saveMemoSummary,
   } = useMemos()
 
   const [isFormOpen, setIsFormOpen] = useState(false)
   const [editingMemo, setEditingMemo] = useState<Memo | null>(null)
+  const [viewingMemo, setViewingMemo] = useState<Memo | null>(null)
 
-  const handleCreateMemo = (formData: MemoFormData) => {
-    createMemo(formData)
+  const handleCreateMemo = async (formData: MemoFormData) => {
+    await createMemo(formData)
     setIsFormOpen(false)
   }
 
-  const handleUpdateMemo = (formData: MemoFormData) => {
+  const handleUpdateMemo = async (formData: MemoFormData) => {
     if (editingMemo) {
-      updateMemo(editingMemo.id, formData)
+      await updateMemo(editingMemo.id, formData)
       setEditingMemo(null)
     }
   }
@@ -45,9 +48,33 @@ export default function Home() {
     setEditingMemo(null)
   }
 
+  const handleViewMemo = (memo: Memo) => {
+    setViewingMemo(memo)
+  }
+
+  const handleCloseDetail = () => {
+    setViewingMemo(null)
+  }
+
+  const handleEditFromDetail = (memo: Memo) => {
+    setViewingMemo(null)
+    handleEditMemo(memo)
+  }
+
+  const handleDeleteFromDetail = async (id: string) => {
+    await deleteMemo(id)
+    setViewingMemo(null)
+  }
+
+  const handleSaveSummary = async (id: string, summary: string) => {
+    await saveMemoSummary(id, summary)
+    setViewingMemo(prev =>
+      prev && prev.id === id ? { ...prev, summary } : prev,
+    )
+  }
+
   return (
     <div className="min-h-screen bg-gray-50">
-      {/* 헤더 */}
       <header className="bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
@@ -82,7 +109,6 @@ export default function Home() {
         </div>
       </header>
 
-      {/* 메인 콘텐츠 */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <MemoList
           memos={memos}
@@ -93,11 +119,20 @@ export default function Home() {
           onCategoryChange={filterByCategory}
           onEditMemo={handleEditMemo}
           onDeleteMemo={deleteMemo}
+          onViewMemo={handleViewMemo}
           stats={stats}
         />
       </main>
 
-      {/* 모달 폼 */}
+      <MemoDetailModal
+        memo={viewingMemo}
+        isOpen={viewingMemo !== null}
+        onClose={handleCloseDetail}
+        onEdit={handleEditFromDetail}
+        onDelete={handleDeleteFromDetail}
+        onSaveSummary={handleSaveSummary}
+      />
+
       <MemoForm
         isOpen={isFormOpen}
         onClose={handleCloseForm}
